@@ -20,8 +20,6 @@ Create an Amazon FSx for NetApp ONTAP file system in your AWS account. Ensure it
 - Network configuration that allows access from Redshift
 - Security groups that permit NFS traffic
 
-![Amazon FSx for NetApp ONTAP File System](/media/postImages/original/IMmTqbNM6cTQ2JcLIHyvEyYA)
-
 
 
 ### Step 2: Create S3 Access Point for FSx Volume
@@ -33,11 +31,6 @@ Create an S3 access point for the volume on your Amazon FSx file system. You wil
 arn:aws:s3:<region>:<account-id>:accesspoint/<access-point-name>
 ```
 
-![S3 Access Point Configuration for FSx Volume](/media/postImages/original/IMpnczUc_eQuarBBjmlZR--Q)
-
-
-![S3 Access Point Details and Settings](/media/postImages/original/IMjzKeA5CySk-Zk9JOhro5Fg)
-
 
 ### Step 3: Mount FSx and Prepare Data
 
@@ -47,8 +40,6 @@ You can mount the FSx file system to an EC2 instance or use the S3 access point 
 ```bash
 sudo mount -t nfs <svm-id>.<file-system-id>.fsx.<region>.amazonaws.com:/<volume-name> /fsx
 ```
-
-![Mounting FSx and Preparing Sample Data](/media/postImages/original/IMuxyoD0gIQc-iiKIhxIHSyg)
 
 
 ## Testing and Validation
@@ -100,8 +91,6 @@ GZIP DELIMITER '|' COMPUPDATE PRESET;
 
 **Result:** Successfully loaded 303,008,217 records
 
-![Successful COPY Operation - 303 Million Records Loaded](/media/postImages/original/IMplYJF-YtTY-f3-TyrKvZeg)
-
 
 ### Redshift Spectrum - Successful ✅
 
@@ -115,8 +104,6 @@ DATABASE 'default'
 IAM_ROLE 'arn:aws:iam::<account-id>:role/<redshift-role>'
 CREATE EXTERNAL DATABASE IF NOT EXISTS;
 ```
-
-![Redshift Spectrum External Schema Configuration](/media/postImages/original/IMYqPwc9rwSEKzJ6mkXZ5oFw)
 
 
 ## Programmatic Access via Data API
@@ -213,11 +200,6 @@ def lambda_handler(event, context):
 **Environment Variables:**
 - `WORKGROUP_NAME`: Your Redshift Serverless workgroup name
 - `DATABASE`: Target database name (default: 'dev')
-
-![Lambda Function Executing Redshift Data API](/media/postImages/original/IMASRh5invQVeSrM4qjjXWmA)
-
-
-![Data API Success Response with Query ID](/media/postImages/original/IMeWh3Y_9MRXi4L31DxQFhzA)
 
 
 ## Key Findings
